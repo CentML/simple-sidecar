@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 # Build the sidecar-injector binary
-FROM golang:1.26.7 AS builder
+FROM golang:1.26.11 AS builder
 
 WORKDIR /workspace
 # Copy the Go Modules manifests
@@ -29,7 +29,7 @@ RUN go mod vendor && tar -czf /workspace/third-party-src.tar.gz -C /workspace ve
 #
 # curl dropped: no preStop hook or lifecycle block exists in this chart or in
 # the platform config that consumes it.
-FROM nvcr.io/nvidia/distroless/static:v4.0.0
+FROM nvcr.io/nvidia/distroless/static:v4.2.2
 
 WORKDIR /
 

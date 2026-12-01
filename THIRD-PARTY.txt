@@ -4,16 +4,16 @@ THIRD-PARTY NOTICES — simple-sidecar
 Image:        simple-sidecar (the image tag identifies the build: release tag for the public images, git commit for the platform images)
 Published to: ghcr.io/centml/simple-sidecar (public) and nvcr.io/0808839837694695/simple-sidecar (private)
 Built from:   github.com/CentML/simple-sidecar
-Inventory as of: github.com/CentML/simple-sidecar @ v1.0.8 = main e524822 (2026-08-28); regenerate this file whenever go.mod changes
-Base image:   nvcr.io/nvidia/distroless/static:v4.0.0 — NVIDIA-provided base; the notices for its own contents are carried by the base image itself and are not repeated here.
-Binaries:     /simple-sidecar (static Go build, CGO_ENABLED=0, go1.26.7; nothing else is added to the base image)
+Inventory as of: github.com/CentML/simple-sidecar @ v1.0.10 (2026-12-01); regenerate this file whenever go.mod changes
+Base image:   nvcr.io/nvidia/distroless/static:v4.2.2 — NVIDIA-provided base; the notices for its own contents are carried by the base image itself and are not repeated here.
+Binaries:     /simple-sidecar (static Go build, CGO_ENABLED=0, go1.26.11; nothing else is added to the base image)
 
 SOURCE CODE
   The source of every third-party Go package compiled into the binaries above is included in this image at
     /usr/share/oss-source/third-party-src.tar.gz
   It is the `go mod vendor` output of the build commit, containing the source files of every vendored package together with their license files.
   It may additionally contain modules that the Go module requires only for tests, for other programs in the same repository, or for other operating systems/architectures; those are not part of this image.
-  Go standard library and runtime source (go1.26.7) is not in the tarball; it is available at https://go.googlesource.com/go/+/refs/tags/go1.26.7
+  Go standard library and runtime source (go1.26.11) is not in the tarball; it is available at https://go.googlesource.com/go/+/refs/tags/go1.26.11
 
 NVIDIA CODE
   The binaries themselves are NVIDIA first-party code, released under the Apache License 2.0 — see LICENSE at the root of github.com/CentML/simple-sidecar. They are not covered by the third-party licenses below.
@@ -52,9 +52,9 @@ github.com/fsnotify/fsnotify                               v1.7.0               
 github.com/gogo/protobuf                                   v1.3.2                                         BSD-3-Clause                 —
 github.com/sagikazarmark/slog-shim                         v0.1.0                                         BSD-3-Clause                 —
 github.com/spf13/pflag                                     v1.0.5                                         BSD-3-Clause                 —
-golang.org/x/net                                           v0.58.0                                        BSD-3-Clause                 —
-golang.org/x/sys                                           v0.47.0                                        BSD-3-Clause                 —
-golang.org/x/text                                          v0.41.0                                        BSD-3-Clause                 —
+golang.org/x/net                                           v0.63.0                                        BSD-3-Clause                 —
+golang.org/x/sys                                           v0.50.0                                        BSD-3-Clause                 —
+golang.org/x/text                                          v0.44.0                                        BSD-3-Clause                 —
 gopkg.in/inf.v0                                            v0.9.1                                         BSD-3-Clause                 —
 github.com/fxamacker/cbor/v2                               v2.7.0                                         MIT                          —
 github.com/json-iterator/go                                v1.1.12                                        MIT                          —
@@ -65,7 +65,7 @@ github.com/spf13/viper                                     v1.18.2              
 github.com/subosito/gotenv                                 v1.6.0                                         MIT                          —
 github.com/x448/float16                                    v0.8.4                                         MIT                          —
 github.com/hashicorp/hcl                                   v1.0.0                                         MPL-2.0                      —
-Go standard library and runtime (go.googlesource.com/go)   go1.26.7                                       BSD-3-Clause                 —
+Go standard library and runtime (go.googlesource.com/go)   go1.26.11                                      BSD-3-Clause                 —
 
 PART 2 — COPYRIGHT NOTICES AND LICENSE TEXTS
 ------------------------------------------------------------------------
@@ -3687,10 +3687,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ========================================================================
-golang.org/x/net v0.58.0 — BSD-3-Clause
+golang.org/x/net v0.63.0 — BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
-Source: https://pkg.go.dev/golang.org/x/net@v0.58.0
-License: https://github.com/golang/net/blob/v0.58.0/LICENSE
+Source: https://pkg.go.dev/golang.org/x/net@v0.63.0
+License: https://github.com/golang/net/blob/v0.63.0/LICENSE
 ========================================================================
 --- LICENSE ---
 Copyright 2009 The Go Authors.
@@ -3747,10 +3747,10 @@ shall terminate as of the date such litigation is filed.
 
 
 ========================================================================
-golang.org/x/sys v0.47.0 — BSD-3-Clause
+golang.org/x/sys v0.50.0 — BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
-Source: https://pkg.go.dev/golang.org/x/sys@v0.47.0
-License: https://github.com/golang/sys/blob/v0.47.0/LICENSE
+Source: https://pkg.go.dev/golang.org/x/sys@v0.50.0
+License: https://github.com/golang/sys/blob/v0.50.0/LICENSE
 ========================================================================
 --- LICENSE ---
 Copyright 2009 The Go Authors.
@@ -3807,10 +3807,10 @@ shall terminate as of the date such litigation is filed.
 
 
 ========================================================================
-golang.org/x/text v0.41.0 — BSD-3-Clause
+golang.org/x/text v0.44.0 — BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
-Source: https://pkg.go.dev/golang.org/x/text@v0.41.0
-License: https://pkg.go.dev/golang.org/x/text@v0.41.0?tab=licenses
+Source: https://pkg.go.dev/golang.org/x/text@v0.44.0
+License: https://pkg.go.dev/golang.org/x/text@v0.44.0?tab=licenses
 ========================================================================
 --- LICENSE ---
 Copyright 2009 The Go Authors.
@@ -4507,7 +4507,7 @@ Exhibit B - “Incompatible With Secondary Licenses” Notice
 
 
 ========================================================================
-Go standard library and runtime go1.26.7 — BSD-3-Clause
+Go standard library and runtime go1.26.11 — BSD-3-Clause
 Copyright: Copyright 2009 The Go Authors.
 ========================================================================
 --- LICENSE (Go distribution) ---
